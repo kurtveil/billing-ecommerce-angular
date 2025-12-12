@@ -20,13 +20,7 @@ export class HomeComponent implements OnInit {
     { name: 'About me', route: 'drafts' }
   ];
   protected readonly isMobile = signal(true);
-  public user: User = {
-    picture: '',
-    username: '',
-    password: '',
-    email: '',
-    name: '',
-  };
+  public user = new User();
 
   constructor(
     public router: Router,
@@ -35,17 +29,8 @@ export class HomeComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.sharedService.user$.subscribe(user => {
-      if (user) {
-        // this.user.picture = user.picture;
-        console.log('Usuario en Home:', user.picture);
-      } else {
-        console.log('No hay usuario autenticado');
-      }
-    });
     if (isPlatformBrowser(this.platformId)) {
       this.user = JSON.parse(sessionStorage.getItem('user') || '{}') as User;
-      console.log(this.user);
     }
 
   }
