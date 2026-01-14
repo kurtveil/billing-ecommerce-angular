@@ -79,7 +79,10 @@ export class AddProductComponent {
   }
 
   addProduct(){
-    this.productService.addProduct(this.productForm.value).subscribe({
+    const product = this.productForm.value;
+    product.price = Number(product.price);
+    product.amount = Number(product.amount) 
+    this.productService.addProduct(product).subscribe({
       next: (response: any) => {  
         console.log(response);
         this.snackBarCustom.openSnackBar('Bienvenido', 'Cerrar', 'center' , 'top', 'success-snackbar');

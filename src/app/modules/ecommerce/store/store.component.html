@@ -1,0 +1,23 @@
+<div class="product-grid">
+  @for (product of products(); track product.id) {
+    <mat-card class="product-card" appearance="outlined">
+      <img mat-card-image [src]="product.image" [alt]="product.name" class="product-img">
+      
+      <mat-card-content>
+        <h2 class="product-title">{{ product.name }}</h2>
+        <p class="product-price">{{ product.price | currency:'USD' }}</p>
+        <p class="product-description">{{ product.description }}</p>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-icon-button color="warn">
+          <mat-icon>favorite_border</mat-icon>
+        </button>
+        <button mat-flat-button color="primary">
+          <mat-icon>shopping_cart</mat-icon>
+          Añadir
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>

@@ -16,7 +16,7 @@ export class HomeComponent implements OnInit {
   protected readonly fillerNav = [
     { name: 'Products', route: "/home/products" },
     { name: 'Transacciones', route: "/home/transactions" },
-    { name: 'Ecommerce', route: 'send' },
+    { name: 'Ecommerce', route: '/home/ecommerce' },
     { name: 'About me', route: 'drafts' }
   ];
   protected readonly isMobile = signal(true);

@@ -30,7 +30,7 @@
           }
         </mat-form-field>
         <mat-form-field ngSkipHydration>
-          <input type="number" matInput placeholder="Precio" formControlName="price">
+          <input type="text" matInput placeholder="Precio" formControlName="price">
           @if (productForm.get('price')?.invalid && (productForm.get('price')?.dirty ||
           productForm.get('price')?.touched)) {
           @if (productForm.get('price')?.errors?.['required']) {
@@ -43,7 +43,7 @@
 
         </mat-form-field>
         <mat-form-field ngSkipHydration>
-          <input type="number" matInput placeholder="Cantidad" formControlName="amount">
+          <input type="text" matInput placeholder="Cantidad" formControlName="amount">
           @if (productForm.get('amount')?.invalid && (productForm.get('amount')?.dirty ||
           productForm.get('amount')?.touched)) {
           @if (productForm.get('amount')?.errors?.['required']) {

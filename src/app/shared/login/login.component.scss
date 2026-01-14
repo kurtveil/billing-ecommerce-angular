@@ -1,11 +1,7 @@
 .container {
-  display: flex;
-  flex-direction: column;
-}
-:host {
-  display: flex;
-  justify-content: center;
-  margin: 100px 0px;
+  // background-image: url('/assets/imgs/endless-constellation.svg');
+  // display: flex;
+  // flex-direction: column;
 }
 
 .mat-form-field {
@@ -18,7 +14,6 @@ mat-card-content {
   display: flex;
   justify-content: center;
   width: 100%;
-  margin: 1vh;
 }
 
 .error {
@@ -34,10 +29,15 @@ mat-card-content {
   width: 100%;
   flex-direction: column;
 }
-button{
+
+button {
   margin: 10px;
 }
-mat-card{
-  width: 80vh;
-  background-color: gray;
+
+mat-card {
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  background-image: url('../../../assets/imgs/endless-constellation.svg');
+  opacity: 0.5;
 }
