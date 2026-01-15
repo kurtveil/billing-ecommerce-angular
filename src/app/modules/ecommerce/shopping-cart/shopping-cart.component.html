@@ -1,1 +1,37 @@
-<p>shopping-cart works!</p>
+<mat-card class="cart-container">
+  <mat-card-header>
+    <mat-card-title>Tu Carrito ({{ cartService.totalItems() }} productos)</mat-card-title>
+  </mat-card-header>
+
+  <mat-divider></mat-divider>
+
+  <mat-card-content>
+    @if (cartService.cartItems().length === 0) {
+      <p class="empty-msg">El carrito está vacío. ¡Empieza a comprar!</p>
+    } @else {
+      <mat-list>
+        @for (item of cartService.cartItems(); track item.id) {
+          <mat-list-item>
+            <img matListItemAvatar [src]="item.image" alt="{{item.name}}">
+            <span matListItemTitle>{{ item.name }}</span>
+            <span matListItemLine>
+              {{ item.quantity }} x {{ item.price | currency }} = 
+              <strong>{{ (item.price * item.quantity) | currency }}</strong>
+            </span>
+            <button mat-icon-button color="warn" (click)="cartService.removeFromCart(item.id)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </mat-list-item>
+          <mat-divider></mat-divider>
+        }
+      </mat-list>
+    }
+  </mat-card-content>
+
+  <mat-card-footer class="cart-footer">
+    <h3>Total: {{ cartService.totalPrice() | currency }}</h3>
+    <button (click)="cartService.confirmPurchase()" mat-raised-button color="accent" [disabled]="cartService.totalItems() === 0">
+      Pagar Ahora
+    </button>
+  </mat-card-footer>
+</mat-card>

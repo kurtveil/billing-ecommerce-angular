@@ -4,13 +4,14 @@ import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { SharedService } from '../../core/services/shared.service';
 import { User } from '../../shared/models/user.model';
+import { ShoppingCartComponent } from '../ecommerce/shopping-cart/shopping-cart.component';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   standalone: true,
-  imports: [MaterialModule, RouterOutlet, RouterModule],
+  imports: [MaterialModule, RouterOutlet, RouterModule, ShoppingCartComponent],
 })
 export class HomeComponent implements OnInit {
   protected readonly fillerNav = [

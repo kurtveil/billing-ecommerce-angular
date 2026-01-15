@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { CartService } from '@app/core/services/cart/cart.service';
 export interface Product {
   id: number;
   name: string;
@@ -18,6 +19,7 @@ export interface Product {
   styleUrl: './store.component.scss',
 })
 export class StoreComponent {
+  cartService = inject(CartService)
 // Usamos signals para que Angular detecte cambios de forma eficiente
   products = signal<Product[]>([
     {
@@ -42,4 +44,10 @@ export class StoreComponent {
       image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500'
     }
   ]);
+
+  constructor(){}
+
+ onAddToCart(product: Product) {
+  this.cartService.addToCart(product);
+}
 }

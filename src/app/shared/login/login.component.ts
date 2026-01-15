@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Inject, inject, OnInit, PLATFORM_ID, signal, DOCUMENT } from '@angular/core';
 import { MaterialModule } from '../../core/modules/material.module';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AuthService } from '../../core/services/auth.service';
+import { AuthService } from '../../core/services/auth/auth.service';
 import { SnackbarComponent } from '../snackbar/snackbar.component';
 import { Router, RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';

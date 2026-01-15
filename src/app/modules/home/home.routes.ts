@@ -22,7 +22,10 @@ export const homeRoutes: Routes = [
       },
       {
         path: 'ecommerce',
-        component: EcommerceComponent
+        loadChildren: () =>
+          import('../ecommerce/ecommerce.routes').then(
+            (m) => m.ecommerceRoutes
+          )
       },
       
     ],
