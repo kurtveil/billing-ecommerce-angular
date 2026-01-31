@@ -1,4 +1,5 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { computed, Inject, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Product } from '@app/modules/ecommerce/store/store.component';
 // Definimos un tipo para el item del carrito que incluya cantidad
@@ -10,9 +11,8 @@ export interface CartItem extends Product {
 })
 export class CartService {
   private snackBar = inject(MatSnackBar); // Inyectamos el servicio de alertas
-  public cartItems = signal<CartItem[]>(this.loadFromLocalStorage()); // Carga inicial
-  // items = this.cartItems.asReadonly();
-
+  public cartItems = signal<CartItem[]>([]); // Carga inicial
+  private platformId = inject(PLATFORM_ID);
   // Total de dinero
   totalPrice = computed(() =>
     this.cartItems().reduce((acc, item) => acc + (item.price * item.quantity), 0)
@@ -22,6 +22,13 @@ export class CartService {
   totalItems = computed(() =>
     this.cartItems().reduce((acc, item) => acc + item.quantity, 0)
   );
+
+
+  constructor() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.loadFromLocalStorage();
+    }
+  }
 
   addToCart(product: Product) {
     this.cartItems.update(items => {
@@ -65,13 +72,19 @@ export class CartService {
     localStorage.removeItem('my_shop_cart');
   }
 
-  // --- PERSISTENCIA ---
+  /// --- PERSISTENCIA (Segura para SSR) ---
   private saveToLocalStorage(items: CartItem[]) {
-    localStorage.setItem('cart_storage', JSON.stringify(items));
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('cart_storage', JSON.stringify(items));
+    }
   }
 
-  private loadFromLocalStorage(): CartItem[] {
-    const saved = localStorage.getItem('cart_storage');
-    return saved ? JSON.parse(saved) : [];
+  private loadFromLocalStorage() {
+    if (isPlatformBrowser(this.platformId)) {
+      const saved = localStorage.getItem('cart_storage');
+      if (saved) {
+        this.cartItems.set(JSON.parse(saved));
+      }
+    }
   }
 }

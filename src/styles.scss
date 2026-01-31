@@ -1,43 +1,58 @@
-// For more information: https://material.angular.io/guide/theming
+@use "tailwindcss";
 @use '@angular/material' as mat;
-@include mat.elevation-classes();
-@include mat.app-background();
+@use "sass:map";
 
 
-// Define the theme object.
-$panapp-angular-18-theme: mat.define-theme((color: (theme-type: dark,
-        primary: mat.$violet-palette,
-      ),
-      typography: (brand-family: 'Roboto',
-        bold-weight: 900),
-      density: (scale: -1)));
 
 html {
-  // Emit theme-dependent styles for common features used across multiple components.
   @include mat.elevation-classes();
   @include mat.app-background();
-
-  // Emit styles for MatButton based on `$my-theme`. Because the configuration
-  // passed to `define-theme` omits typography, `button-theme` will not
-  // emit any typography styles.
-  @include mat.button-theme($panapp-angular-18-theme);
-
-  // Include the theme mixins for other components you use here.
-}
-
-:root {
-  @include mat.all-component-themes($panapp-angular-18-theme);
-}
-
-
-html,
-body {
   height: 100%;
 }
 
+
 body {
   margin: 0;
-  font-family: Roboto, sans-serif;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  height: 100%;
+}
+
+$base-config: (
+      typography: (brand-family: 'Roboto', bold-weight: 900),
+      density: (scale: -1)
+    );
+
+
+$dark-theme: mat.define-theme((
+      color: (
+        theme-type: dark,
+        primary: mat.$violet-palette,
+      tertiary: mat.$blue-palette,
+      ),
+      typography: map.get($base-config, typography),
+      density: map.get($base-config, density)
+    ));
+
+$light-theme: mat.define-theme((
+      color: (
+        theme-type: light,
+        primary: mat.$violet-palette,
+      tertiary: mat.$blue-palette,
+      ),
+      typography: map.get($base-config, typography),
+      density: map.get($base-config, density)
+    ));
+
+:root {
+  @include mat.all-component-themes($light-theme);
+  //variables personalitzades que cambian con el tema
+  --link-color: #{mat.get-theme-color($light-theme, primary, 40)};
+}
+
+[data-theme="dark"] {
+  @include mat.all-component-colors($dark-theme);
+  //variables personalitzades que cambian con el tema
+  --link-color: #{mat.get-theme-color($dark-theme, primary, 80)};
 }
 
 * {
@@ -46,12 +61,15 @@ body {
 
 a,
 mat-card-title {
-  color: white;
+  color: var(--link-color);
 }
 
 button {
   cursor: pointer;
-  margin: 1.5vh 1.5vw;
+}
+
+.container-layout {
+  padding: 24px;
 }
 
 @media screen and (max-width: 768px) {
@@ -65,13 +83,4 @@ button {
   .action-icons mat-icon {
     font-size: 20px;
   }
-}
-
-.mat-mdc-table {
-  width: 100%;
-  max-height: 500px;
-  overflow: auto;
-  min-width: 600px !important;
-  --mat-table-background-color: #232323;
-  border-collapse: collapse;
 }

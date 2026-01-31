@@ -1,13 +1,10 @@
-.container {
-  // background-image: url('/assets/imgs/endless-constellation.svg');
-  // display: flex;
-  // flex-direction: column;
-}
 
-.mat-form-field {
-  width: 100%;
+
+mat-form-field {
+  width: 100% !important;
   min-width: 300px;
 }
+
 
 mat-card-title,
 mat-card-content {
@@ -39,5 +36,4 @@ mat-card {
   justify-content: center;
   height: 100vh;
   background-image: url('../../../assets/imgs/endless-constellation.svg');
-  opacity: 0.5;
 }

@@ -26,7 +26,7 @@ export class Product {
   providers: [SnackbarComponent]
 })
 export class ProductsComponent implements OnInit {
-  displayedColumns: string[] = ['select', 'name', 'description', 'price', 'characteristics', 'amount', 'actions'];
+  displayedColumns: string[] = ['name', 'description', 'price', 'characteristics', 'amount', ];
   dataSource = [];
   dialog = inject(MatDialog);
   snackBarCustom = inject(SnackbarComponent);

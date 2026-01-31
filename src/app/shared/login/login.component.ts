@@ -21,7 +21,7 @@ declare const google: any;
 export default class LoginComponent implements OnInit, AfterViewInit {
   public loginForm!: FormGroup;
   public error = 'Verifique la información ingresada';
-  protected readonly isMobile = signal(true);
+  protected readonly isMobile = signal(false);
   public snackBarCustom = inject(SnackbarComponent);
   public payload: any;
   constructor(

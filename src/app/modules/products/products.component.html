@@ -1,4 +1,5 @@
-<div class="container-buttons">
+<div class="container-layout">
+  <div class="container-buttons">
   <mat-checkbox id="check-all" (change)="toggleAllSelection($event.checked)" [checked]="isAllSelected()"
     [indeterminate]="isSomeSelected()">
   </mat-checkbox>
@@ -44,3 +45,4 @@
   <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
   <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
 </mat-table>
+</div>

@@ -3,11 +3,12 @@ import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { Router } from '@angular/router';
 import { CartService } from '@app/core/services/cart/cart.service';
 export interface Product {
   id: number;
   name: string;
-  price: number; 
+  price: number;
   description: string;
   image: string;
 }
@@ -19,8 +20,9 @@ export interface Product {
   styleUrl: './store.component.scss',
 })
 export class StoreComponent {
-  cartService = inject(CartService)
-// Usamos signals para que Angular detecte cambios de forma eficiente
+  cartService = inject(CartService);
+  router = inject(Router);
+  // Usamos signals para que Angular detecte cambios de forma eficiente
   products = signal<Product[]>([
     {
       id: 1,
@@ -42,12 +44,66 @@ export class StoreComponent {
       price: 1200.00,
       description: 'Captura tus mejores momentos con resolución 4K.',
       image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500'
+    },
+    {
+      id: 4,
+      name: 'Cámara Mirrorless',
+      price: 1200.00,
+      description: 'Captura tus mejores momentos con resolución 4K.',
+      image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500'
+    },
+    {
+      id: 5,
+      name: 'Cámara Mirrorless',
+      price: 1200.00,
+      description: 'Captura tus mejores momentos con resolución 4K.',
+      image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500'
+    },
+    {
+      id: 6,
+      name: 'Cámara Mirrorless',
+      price: 1200.00,
+      description: 'Captura tus mejores momentos con resolución 4K.',
+      image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500'
+    },
+    {
+      id: 7,
+      name: 'Cámara Mirrorless',
+      price: 1200.00,
+      description: 'Captura tus mejores momentos con resolución 4K.',
+      image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500'
+    },
+    {
+      id: 8,
+      name: 'Cámara Mirrorless',
+      price: 1200.00,
+      description: 'Captura tus mejores momentos con resolución 4K.',
+      image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500'
+    },
+    {
+      id: 9,
+      name: 'Cámara Mirrorless',
+      price: 1200.00,
+      description: 'Captura tus mejores momentos con resolución 4K.',
+      image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500'
+    },
+    {
+      id: 10,
+      name: 'Cámara Mirrorless',
+      price: 1200.00,
+      description: 'Captura tus mejores momentos con resolución 4K.',
+      image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500'
     }
   ]);
 
-  constructor(){}
+  constructor() { }
 
- onAddToCart(product: Product) {
-  this.cartService.addToCart(product);
-}
+  onAddToCart(product: Product) {
+    this.cartService.addToCart(product);
+  }
+
+  goToDetail(product: Product){
+    console.log(product);
+    this.router.navigateByUrl('home/ecommerce/detail');
+  }
 }
