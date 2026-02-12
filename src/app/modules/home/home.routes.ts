@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 import { HomeComponent } from './home.component';
 import { BillingComponent } from '../billing/billing.component';
 import { EcommerceComponent } from '../ecommerce/ecommerce.component';
+import { AboutMeComponent } from '../about-me/about-me.component';
 
 export const homeRoutes: Routes = [
   {
@@ -26,6 +27,10 @@ export const homeRoutes: Routes = [
           import('../ecommerce/ecommerce.routes').then(
             (m) => m.ecommerceRoutes
           )
+      },
+       {
+        path: 'about-me',
+        component: AboutMeComponent
       },
       
     ],

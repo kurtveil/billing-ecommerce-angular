@@ -6,20 +6,37 @@ import { SharedService } from '../../core/services/shared.service';
 import { User } from '../../shared/models/user.model';
 import { CartService } from '@app/core/services/cart/cart.service';
 import { ThemeService } from '@app/core/services/theme.service';
+import { FooterComponent } from '@app/shared/footer/footer.component';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   standalone: true,
-  imports: [MaterialModule, RouterOutlet, RouterModule],
+  imports: [
+    MaterialModule,
+    RouterOutlet,
+    RouterModule,
+    FooterComponent
+  ],
 })
 export class HomeComponent implements OnInit {
   protected readonly fillerNav = [
-    { name: 'Products', route: "/home/products" },
-    { name: 'Transacciones', route: "/home/transactions" },
-    { name: 'Ecommerce', route: '/home/ecommerce' },
-    { name: 'About me', route: 'drafts' }
+    {
+      menu: 'Tienda Online', paths: [
+        { name: 'Ecommerce', route: '/home/ecommerce' , icon: 'dashboard'},
+        { name: 'Products', route: "/home/products", icon: 'inventory_2' },
+        { name: 'Transacciones', route: "/home/transactions", icon: 'receipt_long' },
+      ]
+    },
+    {
+      menu: 'Configuration', paths: [
+        { name: 'About me', route: '/home/about-me', icon: 'person' },
+        { name: 'Categorias', route: '/home/categories', icon: 'category' },
+        { name: 'Profile', route: '/home/profile', icon: 'account_circle' },
+      ]
+    }
+
   ];
   protected readonly isMobile = signal(false);
   public user = new User();
@@ -37,7 +54,7 @@ export class HomeComponent implements OnInit {
       this.user = JSON.parse(sessionStorage.getItem('user') || '{}') as User;
     }
     console.log(this.cartService.totalItems());
-    
+
   }
 
   signOut() {

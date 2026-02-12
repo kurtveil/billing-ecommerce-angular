@@ -1,0 +1,74 @@
+<div class="about-container" layout="column" layout-align="center center">
+  <mat-card class="about-card">
+    <!-- Foto de perfil (opcional) -->
+     <div class="profile-picture">
+       <img mat-card-image src="imgs/me.jpg" alt="Mi foto de perfil" width="100" height="100"/>
+     </div>
+
+    <!-- Nombre y título -->
+    <mat-card-header>
+      <mat-card-title>{{name}}</mat-card-title>
+      <mat-card-subtitle>Desarrollador Frontend | Angular Material | UX/UI</mat-card-subtitle>
+    </mat-card-header>
+
+    <!-- Introducción -->
+    <mat-card-content>
+      <p>
+        Soy un entusiasta del desarrollo web y de la experiencia de usuario. 
+        Me dedico a construir interfaces limpias, funcionales y atractivas usando tecnologías como Angular, TypeScript y Material Design.
+      </p>
+    </mat-card-content>
+
+    <!-- Habilidades con iconos -->
+    <mat-card-content>
+      <h3>Habilidades</h3>
+      <mat-grid-list cols="2" rowHeight="120px" gutterSize="8px">
+        <mat-grid-tile>
+          <div class="tile-content">
+            <mat-icon>code</mat-icon>
+            <span>Frontend</span>
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="tile-content">
+            <mat-icon>design_services</mat-icon>
+            <span>UI/UX</span>
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="tile-content">
+            <mat-icon>cloud</mat-icon>
+            <span>Cloud & APIs</span>
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="tile-content">
+            <mat-icon>code-review</mat-icon>
+            <span>Testing</span>
+          </div>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </mat-card-content>
+
+    <!-- Experiencia (lista simple) -->
+    <mat-card-content>
+      <h3>Experiencia</h3>
+      <mat-list>
+        <mat-list-item>
+          <mat-icon>work</mat-icon>
+          <span>Desarrollador en TechSolutions (2022 - Presente)</span>
+        </mat-list-item>
+        <mat-list-item>
+          <mat-icon>school</mat-icon>
+          <span>Estudiante en Universidad de Ingeniería (2020 - 2022)</span>
+        </mat-list-item>
+      </mat-list>
+    </mat-card-content>
+
+    <!-- Botón de acción -->
+    <mat-card-actions>
+      <button mat-button color="primary">Descargar CV</button>
+      <button mat-button color="accent">Contactarme</button>
+    </mat-card-actions>
+  </mat-card>
+</div>
